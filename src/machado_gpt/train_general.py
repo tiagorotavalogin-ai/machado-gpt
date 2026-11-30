@@ -42,6 +42,9 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 PRETRAIN_LR = {"small": 1e-3, "medium": 6e-4}  # stage 5's, per size
 FINETUNE_LR_FACTOR = 1 / 3
 FINETUNE_STEPS = 3000
+# Fresh AdamW, warmup and dropout 0.2 make Machado validation rise first; at 10 the
+# small model was stopped before it climbed back below step 0 (see DECISOES.md).
+FINETUNE_PATIENCE = 30
 PRETRAIN_EPOCHS = 1
 
 
@@ -117,7 +120,8 @@ def pretrain_config(size: str, steps: int) -> tuple[GPTConfig, TrainConfig]:
 def finetune_config(size: str, steps: int) -> tuple[GPTConfig, TrainConfig]:
     lr = PRETRAIN_LR[size] * FINETUNE_LR_FACTOR
     model_cfg = PRESETS[size]  # dropout 0.2, as in stage 5: Machado repeats
-    cfg = TrainConfig(steps=steps, learning_rate=lr, min_learning_rate=lr / 10, warmup_steps=100)
+    cfg = TrainConfig(steps=steps, learning_rate=lr, min_learning_rate=lr / 10, warmup_steps=100,
+                      patience=FINETUNE_PATIENCE)
     return model_cfg, cfg
 
 

@@ -516,3 +516,24 @@ publicação de dados ou pesos). Uma entrada por decisão, mais recente no fim.
 - **Pendente (ação do proprietário):** novo token *fine-grained* do GitHub para o Colab,
   só leitura e só deste repositório, de validade curta; revogar ao fim.
 - **Responsável:** proprietário.
+
+## 2026-11-26: Etapa 6, paciência do ajuste fino passa de 10 para 30
+
+- **Aprovado pelo proprietário.** Mudança feita depois de ver um resultado, registrada
+  como tal.
+- **O que aconteceu:** o pré-treino do pequeno terminou normalmente (validação de
+  Machado 1,681 bpb, contra 1,696 do pequeno da etapa 5). No ajuste fino, a validação
+  subiu de 3,914 para 4,050 nats por token nos primeiros 100 passos (AdamW novo, warmup
+  até a lr máxima e dropout de 0 para 0,2 ao mesmo tempo) e ainda estava em 3,942, caindo,
+  na 10ª avaliação. A parada antecipada (early stopping) disparou no passo 1000, e o
+  `best.pt` ficou sendo o próprio modelo pré-treinado.
+- **O médio teve a mesma subida** (3,791 → 3,860) e voltou abaixo do passo 0 na 8ª
+  avaliação, perto do limite. Ele nunca passou 10 avaliações sem melhorar e foi até o
+  passo 3000; com paciência 30 o resultado seria idêntico, e um teste confere isso no
+  `results/06-finetune-medium.json`. Por isso o médio não é rodado de novo.
+- **Decisão:** `FINETUNE_PATIENCE = 30` para os dois tamanhos. Só o ajuste fino do pequeno
+  é refeito, a partir do mesmo `best.pt` do pré-treino (SHA-256 em
+  `results/06-pretrain-small.json`).
+- **Resultado descartado:** a rodada com paciência 10 (commit `a31872b`) não entra em
+  `results/`; os números estão aqui.
+- **Responsável:** proprietário (aprovação e execução no Colab); agente (código e teste).
