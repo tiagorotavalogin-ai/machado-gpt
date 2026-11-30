@@ -503,6 +503,15 @@ footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
         <table class="cmp" id="cmp6"></table>
       </div>
       <p>Duas coisas nas curvas. O começo do ajuste fino piora antes de melhorar: o otimizador (<span class="en">optimizer</span>) recomeça sem memória dos passos anteriores e o dropout volta a 0,2. E, na vista geral, o modelo esquece o português do Wikisource enquanto aprende Machado, quase todo nos primeiros 1.000 passos.</p>
+      <h3>Tamanho e dados crescem juntos</h3>
+      <p>Na etapa 5, o modelo médio, com o triplo de parâmetros (<span class="en">parameters</span>), era só 2% melhor que o pequeno: com tão pouco texto, a capacidade extra servia para decorar. A mesma receita da etapa 6 rodou também no pequeno, para ver se a vantagem do tamanho volta quando há dados:</p>
+      <div class="demo">
+        <div class="row" role="group" aria-label="Fase" id="size-pick" style="margin-bottom:10px"></div>
+        <div class="ladder" id="size-bars" role="img" aria-label="Bits por byte na validação de Machado, pequeno e médio" style="margin-top:8px"></div>
+        <p class="note" id="size-info" aria-live="polite"></p>
+      </div>
+      <p>A vantagem do médio dobra, de 2% para 4,2%, e o pequeno com pré-treino empata com o médio sem pré-treino. Os dois esquecem o português geral no ajuste fino, o pequeno um pouco mais (de <span id="size-forget-s"></span> para <span id="size-forget-s2"></span> bits por byte na validação geral).</p>
+
       <h3>O que eles escrevem</h3>
       <div class="row" role="group" aria-label="Amostra" id="sample6-pick" style="margin-bottom:10px"></div>
       <div class="prose-sample" id="gpt6-sample"></div>
@@ -570,6 +579,7 @@ footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
     ["GPT caracteres · etapa 3", D.stage3.val.bits_per_byte, ""],
     ["GPT BPE pequeno · etapa 5", s5.small.val, ""],
     ["GPT BPE médio · etapa 5", s5.medium.val, ""],
+    ["pequeno, pré-treino + ajuste fino · etapa 6", s6.small.finetune.eval.machado_val, ""],
     ["só pré-treino, sem Machado · etapa 6", s6.pretrain.eval.machado_val, ""],
     ["pré-treino + ajuste fino · etapa 6", s6.finetune.eval.machado_val, "top"],
   ];
@@ -1010,5 +1020,26 @@ footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
   }
   $("sample6-pick").addEventListener("click", (e) => { const b = e.target.closest("[data-s6]"); if (b) showSample6(+b.dataset.s6); });
   showSample6(2);
+
+  /* ---------- size x data ---------- */
+  const SM = s6.small;
+  const phases = [
+    ["etapa 5 · só Machado", s5.small.val, s5.medium.val],
+    ["etapa 6 · só pré-treino", SM.pretrain.eval.machado_val, s6.pretrain.eval.machado_val],
+    ["etapa 6 · + ajuste fino", SM.finetune.eval.machado_val, s6.finetune.eval.machado_val],
+  ];
+  $("size-pick").innerHTML = phases.map(([n], i) => `<button class="chip" type="button" data-sz="${i}" aria-pressed="${i === 2}">${n}</button>`).join("");
+  const lo = 1.5, hi = 1.72, w = (v) => (100 * (hi - v) / (hi - lo)).toFixed(1);
+  function showSize(i) {
+    document.querySelectorAll("[data-sz]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.sz === i)));
+    const [, sm, md] = phases[i];
+    $("size-bars").innerHTML = [["pequeno · 4,3 M", sm, ""], ["médio · 12,3 M", md, "top"]].map(([n, v, c]) =>
+      `<div class="r ${c}"><span>${n}</span><div class="bar"><i style="width:${w(v)}%"></i></div><span class="num">${fmt(v, 3)}</span></div>`).join("");
+    $("size-info").textContent = `Bits por byte na validação de Machado; barra maior = melhor (escala de ${fmt(hi)} a ${fmt(lo)}). O médio é ${fmt(100 * (1 - md / sm), 1)}% melhor que o pequeno.`;
+  }
+  $("size-pick").addEventListener("click", (e) => { const b = e.target.closest("[data-sz]"); if (b) showSize(+b.dataset.sz); });
+  showSize(2);
+  $("size-forget-s").textContent = fmt(SM.pretrain.eval.general_val, 3);
+  $("size-forget-s2").textContent = fmt(SM.finetune.eval.general_val, 3);
 })();
 </script>

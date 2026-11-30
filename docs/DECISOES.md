@@ -537,3 +537,17 @@ publicação de dados ou pesos). Uma entrada por decisão, mais recente no fim.
 - **Resultado descartado:** a rodada com paciência 10 (commit `a31872b`) não entra em
   `results/`; os números estão aqui.
 - **Responsável:** proprietário (aprovação e execução no Colab); agente (código e teste).
+
+## 2026-11-30: Etapa 6, resultado do modelo pequeno
+
+- **Rodada no Colab pelo proprietário**, commit `ea0c40a`, T4. Ajuste fino com
+  paciência 30, a partir do mesmo `best.pt` do pré-treino (SHA-256 conferido); foi até
+  o passo 3000 sem parada antecipada.
+- **Validação de Machado (bpb):** pequeno 1,681 só com pré-treino e 1,657 com ajuste
+  fino (teste 1,636). Médio: 1,628 e 1,588 (teste 1,569).
+- **Conclusão:** a vantagem do médio sobre o pequeno foi de 2,0% (etapa 5) para 4,2%.
+  Com dados, o tamanho volta a pagar. O pequeno com pré-treino empata com o médio da
+  etapa 5 (1,663).
+- **Ressalva:** uma execução por configuração; a variação entre sementes não foi medida.
+- **Modelo final da etapa 6:** continua o médio com pré-treino e ajuste fino.
+- **Responsável:** proprietário (execução); agente (análise).

@@ -429,6 +429,83 @@ No Drive do proprietário, com os SHA-256 registrados em `results/`:
   ajuste fino registra que partiu exatamente do checkpoint do pré-treino
   (`init_sha256`).
 
+## 10. A mesma receita no modelo pequeno
+
+**A pergunta.** Na etapa 5, o médio (12,3 M de parâmetros (parameters)) era só 2%
+melhor que o pequeno (4,3 M), com o triplo do tamanho. A suspeita era falta de dados:
+com 1,3 milhão de símbolos, a capacidade extra servia para decorar. Se for isso, com o
+pré-treino a vantagem do médio deveria crescer.
+
+**Como.** A mesma receita, mudando só o tamanho: pré-treino de 1 volta com dropout 0 e
+taxa de aprendizado (learning rate) 10⁻³ (a do pequeno na etapa 5), e ajuste fino com
+um terço dela, dropout 0,2 e parada antecipada pela validação de Machado. Os dados
+conferiram pelos SHA-256, idênticos aos do médio. O pré-treino levou 6 min e o ajuste
+fino, 6 min, na T4.
+
+### Um tropeço: a paciência
+
+Na primeira rodada, o ajuste fino do pequeno parou no passo 1.000 e não melhorou nada.
+
+- **O começo do ajuste fino piora nos dois tamanhos** (seção 9): a validação de
+  Machado do pequeno subiu de 3,914 para 4,050 nats nos primeiros 100 passos.
+- **A parada antecipada compara com o passo 0.** Com paciência (patience) 10, ela
+  desiste depois de 10 avaliações seguidas sem superar o melhor ponto. O médio voltou
+  abaixo do passo 0 na 8ª avaliação, por pouco. O pequeno, na 10ª, ainda estava em
+  3,942, caindo, e o melhor checkpoint ficou sendo o próprio modelo pré-treinado.
+- **A correção:** paciência 30 para os dois tamanhos. O médio nunca passou 10
+  avaliações sem melhorar e foi até o passo 3.000, então com paciência 30 o resultado
+  dele é idêntico; um teste confere isso no resultado registrado. Só o ajuste fino do
+  pequeno foi refeito, a partir do mesmo checkpoint do pré-treino.
+
+A regra mudou depois de ver um resultado. Está registrado em
+[DECISOES.md](../DECISOES.md), com os números da rodada descartada.
+
+### O resultado
+
+Validação e teste de Machado, em bits por byte:
+
+| modelo | pequeno (4,3 M) | médio (12,3 M) | vantagem do médio |
+|---|---|---|---|
+| etapa 5: só Machado | 1,696 | 1,663 | 2,0% |
+| etapa 6: só pré-treino, sem ver Machado | 1,681 | 1,628 | 3,2% |
+| etapa 6: pré-treino + ajuste fino | **1,657** | **1,588** | **4,2%** |
+| teste, pré-treino + ajuste fino | 1,636 | 1,569 | 4,1% |
+
+- **A vantagem do tamanho dobrou**, de 2,0% para 4,2%. Com mais dados, o médio
+  aproveita a capacidade que antes sobrava.
+- **O pequeno ganha menos com os mesmos dados:** 2,3% sobre a etapa 5, contra 4,5% do
+  médio. No pré-treino sozinho, 0,9% contra 2,1%.
+- **O pequeno com pré-treino empata com o médio sem pré-treino** (1,657 contra
+  1,663): neste caso, dados valeram tanto quanto triplicar o modelo.
+- **Menos sobreajuste nos dois.** A distância entre validação e treino no fim do
+  ajuste fino foi 0,27 nats no pequeno e 0,34 no médio. Na etapa 5 era 0,85 no médio.
+- **O pequeno esquece um pouco mais o português geral**: a validação geral foi de
+  1,618 para 1,887 bits por byte (médio: de 1,557 para 1,803).
+- **Ainda melhorando no fim.** Como no médio, o melhor ponto foi o último passo
+  (3.000), e quem parou o treino foi o cosseno da taxa de aprendizado.
+
+Cada número vem de uma execução só (uma semente (seed)). A diferença de 2% da etapa 5
+pode estar dentro da variação entre execuções; a de 4,2% é mais segura, mas também
+não foi medida com várias sementes.
+
+### Lições
+
+- **Tamanho e dados crescem juntos.** Um modelo maior só rende se houver texto para
+  ocupar a capacidade. É a ideia das leis de escala (scaling laws), que guiam o
+  tamanho dos LLMs atuais: para cada orçamento de computação, há uma proporção boa
+  entre parâmetros e símbolos de treino.
+- **Uma regra de parada pode decidir o resultado.** A paciência 10 parecia inofensiva
+  no médio e anulou o ajuste fino do pequeno. Olhar a curva, e não só o número final,
+  foi o que mostrou o problema.
+
+### Checkpoints
+
+No Drive do proprietário, com os SHA-256 registrados em `results/`:
+
+- pré-treino `best.pt`: `0c8548a29476…` (`results/06-pretrain-small.json`);
+- ajuste fino `best.pt`: `dc99eaf92aff…` (`results/06-finetune-small.json`), que
+  registra o checkpoint de partida (`init_sha256`).
+
 ---
 
 ## Etapa 6: critérios de pronto (PRD)
@@ -446,8 +523,10 @@ O PRD termina nesta etapa. Se quisermos continuar, estes são os experimentos qu
 resultados sugerem, todos escolhidos só pela validação. O teste já foi usado uma vez
 para esta configuração.
 
-1. **Repetir a receita no modelo pequeno**, para ver se a vantagem do tamanho
-   reaparece quando há dados.
+1. ~~Repetir a receita no modelo pequeno~~: feito na seção 10. A vantagem do tamanho
+   dobrou com os dados.
 2. **Pré-treinar por mais tempo**: a validação geral ainda caía no fim da volta.
 3. **Ajuste fino mais longo, ou com outra taxa**: a validação ainda caía no passo
-   3.000.
+   3.000, nos dois tamanhos.
+4. **Várias sementes**: medir a variação entre execuções antes de confiar em
+   diferenças de poucos por cento.
