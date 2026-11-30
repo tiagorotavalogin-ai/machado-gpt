@@ -120,6 +120,12 @@ def collect() -> dict:
             "eval": {k: round(v["bits_per_byte"], 4) for k, v in r["eval"].items()},
             "steps": r["train"]["steps"], "minutes": round(r["minutes"], 1), "best": r["best_step"],
             "samples": {k: v[:600] for k, v in r["samples"].items()}}
+    # the same recipe on the small model: does size pay off once there is data?
+    out["stage6"]["small"] = {}
+    for phase in ("pretrain", "finetune"):
+        r = json.load(open(PROJECT_ROOT / f"results/06-{phase}-small.json"))
+        out["stage6"]["small"][phase] = {"eval": {k: round(v["bits_per_byte"], 4) for k, v in r["eval"].items()},
+                                         "params": r["parameters"]}
     return out
 
 

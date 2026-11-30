@@ -8,7 +8,7 @@ from test_train_bpe import TINY, TINY_TRAIN, write_stage4
 from machado_gpt import train_bpe, train_general
 from machado_gpt.gpt import GPT, GPTConfig
 from machado_gpt.train_bpe import TrainConfig, train
-from machado_gpt.train_general import WindowSampler, verify_general
+from machado_gpt.train_general import FINETUNE_PATIENCE, WindowSampler, finetune_config, verify_general
 
 # ---- one exact pass -------------------------------------------------------------
 
@@ -116,6 +116,26 @@ def test_resumed_run_with_sampler_ends_like_an_uninterrupted_one(tmp_path):
     a = torch.load(tmp_path / "full" / "best.pt", weights_only=True)["model"]
     b = torch.load(tmp_path / "resumed" / "best.pt", weights_only=True)["model"]
     assert all(torch.equal(a[k], b[k]) for k in a)
+
+
+# ---- fine-tuning patience -------------------------------------------------------
+
+
+def longest_run_without_improvement(history):
+    best, run, longest = float("inf"), 0, 0
+    for point in history:
+        best, run = (point["val"], 0) if point["val"] < best else (best, run + 1)
+        longest = max(longest, run)
+    return longest
+
+
+def test_finetuning_patience_outlasts_the_initial_rise_and_leaves_medium_unchanged():
+    assert all(finetune_config(size, 100)[1].patience == FINETUNE_PATIENCE for size in ("small", "medium"))
+    medium = json.loads((train_general.RESULTS_DIR / "06-finetune-medium.json").read_text(encoding="utf-8"))
+    # The recorded medium run (patience 10) never stopped early and never went
+    # 10 evaluations without improvement, so patience 30 would give the same run.
+    assert medium["stopped"] == "max steps"
+    assert longest_run_without_improvement(medium["history"]) < 10 < FINETUNE_PATIENCE
 
 
 # ---- end to end -----------------------------------------------------------------

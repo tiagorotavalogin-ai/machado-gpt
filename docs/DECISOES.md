@@ -548,3 +548,54 @@ publicação de dados ou pesos). Uma entrada por decisão, mais recente no fim.
   token real): o recebimento de um reporte privado e o bloqueio da push protection.
   Ficam confirmados só pela configuração lida na API.
 - **Responsável:** proprietário.
+
+## 2026-11-24: Etapa 6, repetir a receita no modelo pequeno
+
+- **Aprovado pelo proprietário.** Mesma receita do médio, sem nenhuma mudança além do
+  tamanho: pré-treino de 1 volta exata com dropout 0 e lr 10⁻³ (a do pequeno na etapa
+  5), depois ajuste fino com lr de um terço (3,3·10⁻⁴), dropout 0,2 e parada antecipada
+  pela validação de Machado.
+- **Pergunta:** com dados suficientes, a vantagem do médio sobre o pequeno, que na etapa
+  5 era de só 2%, volta a crescer?
+- **Comparação:** contra o pequeno da etapa 5 (validação 1,696 bpb) e contra o médio da
+  etapa 6 (1,588 bpb). Escolha só pela validação; o teste é reportado uma vez.
+- **Notebook:** `notebooks/06-colab.ipynb` ganha o parâmetro `SIZE`; resultados em
+  `results/06-*-small.json`.
+- **Pendente (ação do proprietário):** novo token *fine-grained* do GitHub para o Colab,
+  só leitura e só deste repositório, de validade curta; revogar ao fim.
+- **Responsável:** proprietário.
+
+## 2026-11-26: Etapa 6, paciência do ajuste fino passa de 10 para 30
+
+- **Aprovado pelo proprietário.** Mudança feita depois de ver um resultado, registrada
+  como tal.
+- **O que aconteceu:** o pré-treino do pequeno terminou normalmente (validação de
+  Machado 1,681 bpb, contra 1,696 do pequeno da etapa 5). No ajuste fino, a validação
+  subiu de 3,914 para 4,050 nats por token nos primeiros 100 passos (AdamW novo, warmup
+  até a lr máxima e dropout de 0 para 0,2 ao mesmo tempo) e ainda estava em 3,942, caindo,
+  na 10ª avaliação. A parada antecipada (early stopping) disparou no passo 1000, e o
+  `best.pt` ficou sendo o próprio modelo pré-treinado.
+- **O médio teve a mesma subida** (3,791 → 3,860) e voltou abaixo do passo 0 na 8ª
+  avaliação, perto do limite. Ele nunca passou 10 avaliações sem melhorar e foi até o
+  passo 3000; com paciência 30 o resultado seria idêntico, e um teste confere isso no
+  `results/06-finetune-medium.json`. Por isso o médio não é rodado de novo.
+- **Decisão:** `FINETUNE_PATIENCE = 30` para os dois tamanhos. Só o ajuste fino do pequeno
+  é refeito, a partir do mesmo `best.pt` do pré-treino (SHA-256 em
+  `results/06-pretrain-small.json`).
+- **Resultado descartado:** a rodada com paciência 10 (commit `a31872b`) não entra em
+  `results/`; os números estão aqui.
+- **Responsável:** proprietário (aprovação e execução no Colab); agente (código e teste).
+
+## 2026-11-30: Etapa 6, resultado do modelo pequeno
+
+- **Rodada no Colab pelo proprietário**, commit `ea0c40a`, T4. Ajuste fino com
+  paciência 30, a partir do mesmo `best.pt` do pré-treino (SHA-256 conferido); foi até
+  o passo 3000 sem parada antecipada.
+- **Validação de Machado (bpb):** pequeno 1,681 só com pré-treino e 1,657 com ajuste
+  fino (teste 1,636). Médio: 1,628 e 1,588 (teste 1,569).
+- **Conclusão:** a vantagem do médio sobre o pequeno foi de 2,0% (etapa 5) para 4,2%.
+  Com dados, o tamanho volta a pagar. O pequeno com pré-treino empata com o médio da
+  etapa 5 (1,663).
+- **Ressalva:** uma execução por configuração; a variação entre sementes não foi medida.
+- **Modelo final da etapa 6:** continua o médio com pré-treino e ajuste fino.
+- **Responsável:** proprietário (execução); agente (análise).

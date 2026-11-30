@@ -1,0 +1,304 @@
+{
+  "phase": "pretrain",
+  "size": "small",
+  "model": {
+    "vocab_size": 4096,
+    "block_size": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 256,
+    "dropout": 0.0,
+    "tie_weights": true
+  },
+  "parameters": 4273664,
+  "train": {
+    "steps": 3254,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "min_learning_rate": 0.0001,
+    "warmup_steps": 200,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_every": 100,
+    "train_eval_batches": 24,
+    "patience": 1000000000,
+    "save_last_every": 500,
+    "seed": 1337
+  },
+  "git_commit": "a31872b4396acaa2ac46dab46e8d8187973c8218",
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "data_sha256": {
+    "tokenizer": "06d1b900bca09a8a22962c3e5d66c9e63117251f3bf7d357a9e5d77229976d37",
+    "train": "04c378aea5752aa6ab8c9a4798a0d0e05a76710268bd19ce80b3974839b008a9",
+    "val": "455b44c99579616d433517d111f9e619c0e405123e59b6ef9b94abc8bf22768c",
+    "test": "157fe18bf406e22831d27c2586aaa5003df3ad09b965ef0dcb0b9fc797fd043b",
+    "general_train": "544c5c8c4114608a6902f3bb4263ddc39834370e261385cc046b9d0d8b37c7ee",
+    "general_val": "dd0afdd5d787d22e0cea652fae41a475d768a8ca8b99d13259d6b46d79d4eb98"
+  },
+  "stopped": "max steps",
+  "minutes": 6.435178832213084,
+  "best_step": 3254,
+  "history": [
+    {
+      "step": 0,
+      "train": 8.392033656438192,
+      "val": 8.39342732948832,
+      "minutes": 0.04182812770207723,
+      "machado_val": 8.40060664979867
+    },
+    {
+      "step": 100,
+      "train": 6.172067324320476,
+      "val": 6.305851424027029,
+      "minutes": 0.2122976501782735,
+      "machado_val": 6.270177454095676
+    },
+    {
+      "step": 200,
+      "train": 5.211402614911397,
+      "val": 5.32984967265473,
+      "minutes": 0.3781508008639018,
+      "machado_val": 5.397882429609663
+    },
+    {
+      "step": 300,
+      "train": 4.837944944699605,
+      "val": 4.9481881277901785,
+      "minutes": 0.5455318371454875,
+      "machado_val": 5.082195126124061
+    },
+    {
+      "step": 400,
+      "train": 4.690618832906087,
+      "val": 4.794154103237298,
+      "minutes": 0.7138986905415853,
+      "machado_val": 4.942151135433782
+    },
+    {
+      "step": 500,
+      "train": 4.534621874491374,
+      "val": 4.639073157411653,
+      "minutes": 0.8849066615104675,
+      "machado_val": 4.797682428072542
+    },
+    {
+      "step": 600,
+      "train": 4.378288646539052,
+      "val": 4.488663090944628,
+      "minutes": 1.0675941824913024,
+      "machado_val": 4.677095580564117
+    },
+    {
+      "step": 700,
+      "train": 4.292205611864726,
+      "val": 4.395480691998817,
+      "minutes": 1.2448653022448222,
+      "machado_val": 4.581517683924722
+    },
+    {
+      "step": 800,
+      "train": 4.1777897874514265,
+      "val": 4.294967739855214,
+      "minutes": 1.4246405959129333,
+      "machado_val": 4.500672337199248
+    },
+    {
+      "step": 900,
+      "train": 4.108133852481842,
+      "val": 4.221652910159703,
+      "minutes": 1.6117194215456645,
+      "machado_val": 4.4221662251803995
+    },
+    {
+      "step": 1000,
+      "train": 4.045054038365682,
+      "val": 4.1578463822814,
+      "minutes": 1.7949822107950846,
+      "machado_val": 4.37473864341373
+    },
+    {
+      "step": 1100,
+      "train": 4.011633197466533,
+      "val": 4.0911348529044105,
+      "minutes": 1.9903786540031434,
+      "machado_val": 4.323926799183952
+    },
+    {
+      "step": 1200,
+      "train": 3.951427529255549,
+      "val": 4.054191550507067,
+      "minutes": 2.1923511028289795,
+      "machado_val": 4.283408679182866
+    },
+    {
+      "step": 1300,
+      "train": 3.909367620944977,
+      "val": 4.010052429803527,
+      "minutes": 2.407107428709666,
+      "machado_val": 4.24664307662647
+    },
+    {
+      "step": 1400,
+      "train": 3.8646871149539948,
+      "val": 3.982580742303182,
+      "minutes": 2.621579428513845,
+      "machado_val": 4.215179417808824
+    },
+    {
+      "step": 1500,
+      "train": 3.8063787519931793,
+      "val": 3.933465032294245,
+      "minutes": 2.824863612651825,
+      "machado_val": 4.1846587020761605
+    },
+    {
+      "step": 1600,
+      "train": 3.778344909350077,
+      "val": 3.9136688998598697,
+      "minutes": 3.0241945147514344,
+      "machado_val": 4.158571824561168
+    },
+    {
+      "step": 1700,
+      "train": 3.7537923653920493,
+      "val": 3.8800713589032942,
+      "minutes": 3.2189200003941854,
+      "machado_val": 4.137162072500445
+    },
+    {
+      "step": 1800,
+      "train": 3.7463302413622537,
+      "val": 3.851164055679947,
+      "minutes": 3.4176404039065043,
+      "machado_val": 4.1079009784920775
+    },
+    {
+      "step": 1900,
+      "train": 3.6948818266391754,
+      "val": 3.83317285562,
+      "minutes": 3.6214932958285013,
+      "machado_val": 4.081476567978038
+    },
+    {
+      "step": 2000,
+      "train": 3.690504173437754,
+      "val": 3.8041650084154273,
+      "minutes": 3.828467301527659,
+      "machado_val": 4.061427229455231
+    },
+    {
+      "step": 2100,
+      "train": 3.659289558728536,
+      "val": 3.780020810657377,
+      "minutes": 4.038005582491556,
+      "machado_val": 4.039466208926161
+    },
+    {
+      "step": 2200,
+      "train": 3.6792143285274506,
+      "val": 3.76453128582686,
+      "minutes": 4.241963442166647,
+      "machado_val": 4.023138609654298
+    },
+    {
+      "step": 2300,
+      "train": 3.6002544462680817,
+      "val": 3.7441965224550673,
+      "minutes": 4.4433877547581995,
+      "machado_val": 4.005624918033832
+    },
+    {
+      "step": 2400,
+      "train": 3.5977393289407096,
+      "val": 3.7240848535864153,
+      "minutes": 4.644337010383606,
+      "machado_val": 3.9931493862635006
+    },
+    {
+      "step": 2500,
+      "train": 3.578869173924128,
+      "val": 3.708652715399714,
+      "minutes": 4.845959079265595,
+      "machado_val": 3.975236549045284
+    },
+    {
+      "step": 2600,
+      "train": 3.576582839091619,
+      "val": 3.697089952525526,
+      "minutes": 5.051323918501536,
+      "machado_val": 3.963671695124121
+    },
+    {
+      "step": 2700,
+      "train": 3.5421326955159507,
+      "val": 3.687626886435243,
+      "minutes": 5.25488586028417,
+      "machado_val": 3.951327937765562
+    },
+    {
+      "step": 2800,
+      "train": 3.5460135638713837,
+      "val": 3.675976601348402,
+      "minutes": 5.4589656313260395,
+      "machado_val": 3.9457919254290204
+    },
+    {
+      "step": 2900,
+      "train": 3.517881621917089,
+      "val": 3.6645183590210477,
+      "minutes": 5.663556869824728,
+      "machado_val": 3.9321979744994873
+    },
+    {
+      "step": 3000,
+      "train": 3.5151037871837616,
+      "val": 3.6583494086582555,
+      "minutes": 5.869153094291687,
+      "machado_val": 3.929144673433706
+    },
+    {
+      "step": 3100,
+      "train": 3.527617653210958,
+      "val": 3.650594753929041,
+      "minutes": 6.0783738176027935,
+      "machado_val": 3.9195233375053635
+    },
+    {
+      "step": 3200,
+      "train": 3.51470078031222,
+      "val": 3.646071569720623,
+      "minutes": 6.283320371309916,
+      "machado_val": 3.9175452904979093
+    },
+    {
+      "step": 3254,
+      "train": 3.4890669782956443,
+      "val": 3.6405422615364214,
+      "minutes": 6.420779685179393,
+      "machado_val": 3.914208225012624
+    }
+  ],
+  "eval": {
+    "machado_val": {
+      "nats_per_token": 3.914208225012624,
+      "bits_per_byte": 1.6809595865445979,
+      "perplexity_per_token": 50.109380445844124,
+      "tokens": 382208,
+      "bytes": 1283988
+    },
+    "general_val": {
+      "nats_per_token": 3.6405422615364214,
+      "bits_per_byte": 1.6179267677615878,
+      "perplexity_per_token": 38.11249806472536,
+      "tokens": 904960,
+      "bytes": 2937725
+    }
+  },
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "0c8548a29476215537798fbb25e973a4ccb481d99623a2f4b5a9804a2c0ccd6e",
+  "samples": {
+    "Capitu": "Capitulo de Édica, em Tratado, estabelecida em 3 de outubro, 7 minguados em duas prisões e commissão, está nos elevados mais no Citério de São Paulo, até hoje, em 20 de dezembro de 1920. São Paulo.\n\nCapítulo: Capítulo I; terra conveniente a flor de cidade inaugurada passa a lembrar aos dois anos de 200$40 sem que dedicam à capa em 1942: na Carta peste das tropas artificiaes das forças heróicas do Brasil.\n\nCapítulo III: Da casa, não estarão cumpridos por acoriadores de defeitos de ordem distintas, sem comum conquistados e definitivos, e havendo suscitado pelos quais se acharem disposto nesta Consistência as forças da cidade.\n\nAR",
+    "Não consultes dicionários.": "Não consultes dicionários. Entretanto não É assim, em que, em 21 de Junho de 1802, era certo de potencias, príncipes com dinheiro e limitações eleis. Quem consentia agora que se prepara esta apaixonaram a sua mulher para receber dinheiro dos pais-de-savões com mensação em dar recordações. Entregado de um homem povo e agou acerca de invaliável passagem:\n\n— O' só me imposto astropoio que não causam afeição, faça o mérito que é peste. Amava-se a moral pela ingumentável imitência agricola de os meus termos, o não estar convencido dos acroborar mais outros defeitos de homens, e muito sinosobal distincto: a imagem sufoca aborrecida pelos tristes crescivos, são uma reputação prosseguirá que nunca"
+  }
+}
