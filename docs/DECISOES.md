@@ -599,3 +599,18 @@ publicação de dados ou pesos). Uma entrada por decisão, mais recente no fim.
 - **Ressalva:** uma execução por configuração; a variação entre sementes não foi medida.
 - **Modelo final da etapa 6:** continua o médio com pré-treino e ajuste fino.
 - **Responsável:** proprietário (execução); agente (análise).
+
+## 2026-11-30: Várias sementes consideradas e não feitas; projeto encerrado
+
+- **Decisão do proprietário.** Rodar de novo a etapa 5 e a etapa 6 do médio com as
+  sementes 1 e 2 (cerca de 1h35 de GPU T4) foi considerado e não será feito.
+- **Motivo:** serviria só para medir a variação entre execuções das conclusões já
+  registradas. Não muda o modelo final nem ensina um conceito novo de LLM, e não é
+  necessário para um futuro projeto de bot com RAG, que usaria um LLM pronto e o
+  corpus deste projeto como acervo.
+- **Consequência:** as conclusões da etapa 6 (ganho de 4,5% do pré-treino com ajuste
+  fino sobre só Machado; vantagem do médio de 2,0% para 4,2%) seguem com uma execução
+  por configuração, com essa ressalva no diário.
+- **Projeto encerrado:** as seis etapas do PRD estão concluídas. Bot de conversa e RAG
+  ficam para um projeto futuro, com PRD próprio.
+- **Responsável:** proprietário.
